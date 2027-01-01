@@ -329,7 +329,7 @@
     border-radius: 12px; background: var(--fill);
     color: var(--red); font-size: 16px; font-weight: 600; line-height: 1.5;
   }
-  .submit-btn { width: 100%; margin-top: 16px; min-height: 58px; font-size: 19px; }
+  .submit-btn { width: 100%; margin-top: 18px; min-height: 66px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
 
   .fallback-box {
     margin-top: 14px; padding: 14px;
@@ -362,17 +362,18 @@
   /* ---------- fixed action bar ---------- */
   .actionbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    display: grid; grid-template-columns: 1.75fr 1fr; gap: 8px;
-    padding: 10px max(12px, calc((100% - var(--wrap)) / 2 + 16px)) calc(10px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 10px max(12px, calc((100% - var(--wrap)) / 2 + 16px)) calc(12px + env(safe-area-inset-bottom));
     background: var(--ground);
-    box-shadow: 0 -4px 16px rgb(0 0 0 / .07);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / .08);
   }
   .actionbar .btn {
-    min-height: 54px; padding: 0 10px;
-    font-size: 17px; white-space: nowrap;
+    min-height: 60px; padding: 0 10px;
+    font-size: 19px; font-weight: 800; white-space: nowrap;
   }
-  .actionbar .btn.apply { background: var(--card); color: var(--text); }
-  @media (max-width: 430px) { .actionbar .btn { font-size: 14.5px; padding: 0 6px; } }
+  .actionbar .btn.call { background: var(--card); color: var(--text); border: 1.5px solid var(--hair); }
+  .actionbar .btn.apply { background: var(--key); color: var(--on-key); }
+  @media (max-width: 430px) { .actionbar .btn { font-size: 16.5px; padding: 0 8px; } }
   .noscript-note {
     margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
     background: var(--fill); font-size: 15px; font-weight: 600; line-height: 1.5;
@@ -622,7 +623,7 @@
 
       <p class="form-err" id="form-err" role="alert" hidden></p>
 
-      <button type="submit" class="btn primary submit-btn" id="submit-btn">상담 신청 접수하기</button>
+      <button type="submit" class="btn primary submit-btn" id="submit-btn">상담 신청</button>
 
       <div class="fallback-box" id="form-fallback" hidden>
         <p>전송이 원활하지 않으면 아래 버튼으로 통합 구글 폼에서 바로 신청하실 수 있습니다. 입력하신 내용이 그대로 채워집니다.</p>
@@ -661,8 +662,8 @@
 
 <!-- 하단 고정 액션 바 -->
 <div class="actionbar" id="actionbar">
-  <a class="btn call" href="tel:0226228004" data-call>☎ 02-2622-8004 전화 상담</a>
-  <button class="btn apply" type="button" id="apply-btn">상담 신청하기</button>
+  <a class="btn call" href="tel:0226228004" data-call>☎ 전화 상담</a>
+  <a class="btn apply" href="#consult-form" id="apply-btn">상담 신청</a>
 </div>
 
 <script>
@@ -903,7 +904,7 @@
     formFallback.hidden = true;
     successBox.hidden = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = '상담 신청 접수하기';
+    submitBtn.textContent = '상담 신청';
     try { formCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
 
@@ -952,7 +953,7 @@
       state = 'idle';
       clearTimeout(slowTimer);
       submitBtn.disabled = false;
-      submitBtn.textContent = '상담 신청 접수하기';
+      submitBtn.textContent = '상담 신청';
       refreshFallbackLinks();
       formFallback.hidden = false;
       showFormError('전송하지 못했습니다. 잠시 후 다시 시도하시거나 02-2622-8004로 전화 주세요.');
@@ -973,7 +974,7 @@
     syncHidden();
     formFallback.hidden = true;
     submitBtn.disabled = false;
-    submitBtn.textContent = '상담 신청 접수하기';
+    submitBtn.textContent = '상담 신청';
     form.hidden = false;
     successBox.hidden = true;
     try { formCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
@@ -987,9 +988,15 @@
     r.addEventListener('change', function () { setFieldError('inquiry_type', ''); });
   });
 
-  /* 하단 고정 바: 상담 신청하기 */
-  $('#apply-btn').addEventListener('click', function () {
-    try { formCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  /* 하단 고정 바: 상담 신청 (a href="#consult-form" 기본 앵커 + 부드러운 스크롤 보강) */
+  $('#apply-btn').addEventListener('click', function (ev) {
+    try {
+      if (formCard && typeof formCard.scrollIntoView === 'function') {
+        ev.preventDefault();
+        var top = formCard.getBoundingClientRect().top + window.pageYOffset - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    } catch (e) { /* 기본 앵커 이동 사용 */ }
   });
 
   /* 뒤로가기 캐시 복원 시 전송 중 상태 초기화 */
@@ -1000,7 +1007,7 @@
       formFallback.hidden = true;
       hideFormError();
       submitBtn.disabled = false;
-      submitBtn.textContent = '상담 신청 접수하기';
+      submitBtn.textContent = '상담 신청';
     }
   });
 })();
