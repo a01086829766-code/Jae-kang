@@ -372,8 +372,51 @@
     font-size: 19px; font-weight: 800; white-space: nowrap;
   }
   .actionbar .btn.call { background: var(--card); color: var(--text); border: 1.5px solid var(--hair); }
-  .actionbar .btn.apply { background: var(--key); color: var(--on-key); }
+  .actionbar .btn.apply { background: #C62828; color: #FFFFFF; }
   @media (max-width: 430px) { .actionbar .btn { font-size: 16.5px; padding: 0 8px; } }
+  /* ---------- hero price & UX v2 ---------- */
+  .hero-price {
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px;
+    margin-top: 12px; padding: 14px 16px; border-radius: 14px;
+    background: #153D30; color: #FFFFFF;
+  }
+  .hero-price .hp-old { font-size: 15px; opacity: .82; text-decoration: line-through; margin-right: 6px; }
+  .hero-price .hp-total { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-price .hp-month { font-size: 17px; font-weight: 700; color: #FFE082; }
+  .hero-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .hero-cta-row .btn { min-height: 54px; font-size: 17px; font-weight: 800; }
+  .hero-cta-row .btn.btn-red { background: #C62828; color: #FFFFFF; }
+  .submit-btn { background: #C62828 !important; color: #FFFFFF !important; }
+  .fold-opt {
+    margin: 14px 0 16px; border: 1px solid var(--hair); border-radius: 12px; padding: 10px 14px; background: var(--card);
+  }
+  .fold-opt summary { cursor: pointer; font-size: 15.5px; font-weight: 700; color: var(--muted); list-style: none; }
+  .fold-opt summary::-webkit-details-marker { display: none; }
+  .fold-opt[open] summary { margin-bottom: 12px; color: var(--text); }
+  .mode-banner {
+    margin: 0 0 14px; padding: 10px 14px; border-radius: 10px;
+    background: #FFF3E0; color: #9A3412; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .mode-banner button {
+    border: 0; background: transparent; color: #9A3412; text-decoration: underline; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .b2b-sep {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    border: 1px dashed var(--hair); text-align: center; font-size: 15px;
+  }
+  .b2b-sep button {
+    border: 0; background: transparent; color: #153D30; font-size: 15px; font-weight: 800; text-decoration: underline; cursor: pointer; padding: 4px 6px;
+  }
+  .call-warn-box {
+    margin: 14px 0; padding: 14px 16px; border-radius: 12px;
+    background: #FFF8E1; border: 1.5px solid #F59E0B; color: #78350F;
+    font-size: 17px; font-weight: 800; line-height: 1.5; text-align: center;
+  }
+  .thumb-inc {
+    display: flex; align-items: center; justify-content: center;
+    background: #E8F2EC; color: #155739; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.25; padding: 4px;
+  }
   .noscript-note {
     margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
     background: var(--fill); font-size: 15px; font-weight: 600; line-height: 1.5;
@@ -393,17 +436,21 @@
 
   <section class="hero" aria-labelledby="p-title">
     <div class="hero-head">
-      <h1 id="p-title">무쯔미혼마 PK 3Diamond 파크골프 7종 세트</h1>
-      <p class="hero-sub">일본 제조 · 대한파크골프협회 공인 규격 충족</p>
+      <h1 id="p-title">나도 카드 혜택을 받을 수 있을까?</h1>
+      <p class="hero-sub">무쯔미혼마 PK 3Diamond 7종 · 일본 제조 · 협회 규격 충족</p>
     </div>
     <figure class="hero-photo">
       <img src="images/hero-club.jpg" width="860" height="1147" alt="무쯔미혼마 PK 3Diamond 파크골프채 실사 사진">
     </figure>
-    <ul class="sum3" aria-label="핵심 요약">
-      <li><strong>7종 풀세트</strong><span>채·가방·파우치·공</span></li>
-      <li><strong>무게 500~510g</strong><span>길이 84cm</span></li>
-      <li><strong>전국 대리점 시타</strong><span>무쯔미혼마 대리점</span></li>
-    </ul>
+    <div class="hero-price" aria-label="가격 및 무이자 안내">
+      <div><span class="hp-old">960,000원</span><span class="hp-total">총 672,000원</span></div>
+      <div class="hp-month">24개월 무이자 월 28,000원</div>
+    </div>
+    <div class="hero-cta-row">
+      <a class="btn primary" href="tel:0226228004" data-call>☎ 지금 전화하기</a>
+      <a class="btn btn-red" href="#consult-form" data-jump-form>전화 주세요</a>
+    </div>
+    <p class="call-hint" style="margin-top:8px">상담만으로 구매 의무는 없습니다 · 시타는 전국 무쯔미혼마 대리점</p>
   </section>
 
   <section class="card why" aria-labelledby="h-why" style="margin-top:14px">
@@ -446,16 +493,16 @@
         <span class="set-text"><strong>파크골프공</strong><span>3피스 중공 · 60mm · 90g · 협회 공인구</span></span>
       </li>
       <li>
-        <span class="thumb thumb-none" aria-hidden="true">사진 준비 중</span>
-        <span class="set-text"><strong>공 전용 타올</strong><span>실사 사진 추후 보완 예정</span></span>
+        <span class="thumb thumb-inc" aria-hidden="true">세트<br>포함</span>
+        <span class="set-text"><strong>공 전용 타올</strong><span>7종 세트 기본 포함</span></span>
       </li>
       <li>
-        <span class="thumb thumb-none" aria-hidden="true">사진 준비 중</span>
-        <span class="set-text"><strong>골프티</strong><span>실사 사진 추후 보완 예정</span></span>
+        <span class="thumb thumb-inc" aria-hidden="true">세트<br>포함</span>
+        <span class="set-text"><strong>골프티</strong><span>7종 세트 기본 포함</span></span>
       </li>
       <li>
-        <span class="thumb thumb-none" aria-hidden="true">사진 준비 중</span>
-        <span class="set-text"><strong>스크래치 방지용 스티커</strong><span>실사 사진 추후 보완 예정</span></span>
+        <span class="thumb thumb-inc" aria-hidden="true">세트<br>포함</span>
+        <span class="set-text"><strong>스크래치 방지용 스티커</strong><span>7종 세트 기본 포함</span></span>
       </li>
     </ul>
   </section>
@@ -541,89 +588,74 @@
   </section>
 
   <section class="card form-card" id="consult-form" aria-labelledby="h-form">
-    <h2 id="h-form">상담 신청</h2>
-    <p class="lead-text">성함과 휴대전화 번호를 남겨 주시면 확인 후 연락드립니다. 상담만으로 구매 의무는 없습니다.</p>
+    <h2 id="h-form">간편 전화상담 신청</h2>
+    <p class="lead-text"><strong>전화번호만</strong> 남겨 주시면 상담원이 직접 연락드립니다. 상담만으로 구매 의무는 없습니다.</p>
+
+    <div class="mode-banner" id="mode-banner" hidden>
+      <span id="mode-banner-text">영업 파트너 · 총판 문의 접수 모드</span>
+      <button type="button" id="mode-reset-btn">개인 고객 상담으로</button>
+    </div>
 
     <noscript>
       <p class="noscript-note">지금 브라우저에서 스크립트가 꺼져 있어 상담 신청 폼을 전송할 수 없습니다. ☎ 02-2622-8004(유선 전화)로 전화 주시거나, 브라우저 설정에서 스크립트를 켜고 다시 시도해 주세요.</p>
     </noscript>
 
-    <!-- 통합 구글 폼(formResponse) 직접 제출:
-         action  https://docs.google.com/forms/d/e/1FAIpQLScm8Il0EvP-yKTshXAjR9W1nCCeDaGfpKtfwHOdV3h3lSsoKQ/formResponse
-         entry.1161954783  성함 (필수)
+    <!-- 통합 구글 폼(formResponse) 직접 제출 (지니 3단계 간편화 + 기존 시트 DB 100% 호환):
+         entry.1161954783  성함 (선택 입력 → 미입력 시 '미입력(간편신청)' 자동 전송)
          entry.1104809285  연락 받으실 휴대폰 번호 (필수)
-         entry.1832088885  문의 구분 (필수 · 객관식)
-         entry.357734606   편하신 연락 시간 또는 궁금한 점 (선택 · 장문형)
-         entry.271694058   유입 경로 (안내 코드) (선택 · 단답형) -->
+         entry.1832088885  문의 구분 (자동: '개인 고객 구매 상담' / 하단 B2B 링크 클릭 시 '영업 파트너 · 총판 문의')
+         entry.357734606   편하신 연락 시간 또는 궁금한 점 (선택 · 접힌 영역)
+         entry.271694058   유입 경로 (자동 수집) -->
     <form id="lead-form"
           action="https://docs.google.com/forms/d/e/1FAIpQLScm8Il0EvP-yKTshXAjR9W1nCCeDaGfpKtfwHOdV3h3lSsoKQ/formResponse"
           method="POST" target="gform_target" accept-charset="UTF-8" novalidate autocomplete="on">
       <input type="hidden" name="fvv" value="1">
       <input type="hidden" name="pageHistory" value="0">
-
-      <div class="field">
-        <label for="f-name">성함 <span class="req">필수</span></label>
-        <input class="comi-input" type="text" id="f-name" name="entry.1161954783" maxlength="30" autocomplete="name" placeholder="예: 홍길동" enterkeyhint="next" required>
-        <p class="err" id="err-name" hidden></p>
-      </div>
+      <input type="hidden" id="f-kind-hidden" name="entry.1832088885" value="개인 고객 구매 상담">
+      <input type="hidden" id="f-name-post" name="entry.1161954783" value="미입력(간편신청)">
+      <input type="hidden" id="f-question" name="entry.357734606" value="">
+      <input type="hidden" id="f-entry-path" name="entry.271694058" value="">
 
       <div class="field">
         <label for="f-phone">휴대전화 번호 <span class="req">필수</span></label>
-        <input class="comi-input" type="tel" id="f-phone" name="entry.1104809285" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" enterkeyhint="next" required>
+        <input class="comi-input" type="tel" id="f-phone" name="entry.1104809285" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" enterkeyhint="done" required style="font-size:21px;min-height:60px">
         <p class="err" id="err-phone" hidden></p>
       </div>
-
-      <fieldset class="field">
-        <legend>문의 구분 <span class="req">필수</span></legend>
-        <div class="chips chips-3">
-          <label class="chip"><input type="radio" name="entry.1832088885" value="개인 고객 구매 상담" required><span>개인 고객 구매 상담</span></label>
-          <label class="chip"><input type="radio" name="entry.1832088885" value="동호회 단체 구매 문의"><span>동호회 단체 구매 문의</span></label>
-          <label class="chip"><input type="radio" name="entry.1832088885" value="영업 파트너 · 총판 문의"><span>영업 파트너 · 총판 문의</span></label>
-        </div>
-        <p class="err" id="err-inquiry_type" hidden></p>
-      </fieldset>
-
-      <fieldset class="field">
-        <legend>희망 연락 시간 <span class="opt">선택</span></legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="contact_time" value="오전 (09~12시)"><span>오전 (09~12시)</span></label>
-          <label class="chip"><input type="radio" name="contact_time" value="오후 (12~18시)"><span>오후 (12~18시)</span></label>
-          <label class="chip"><input type="radio" name="contact_time" value="저녁 (18~20시)"><span>저녁 (18~20시)</span></label>
-          <label class="chip"><input type="radio" name="contact_time" value="아무 때나"><span>아무 때나</span></label>
-        </div>
-        <p class="hint">선택한 시간은 참고용으로 함께 전달됩니다. 다시 누르면 해제됩니다.</p>
-      </fieldset>
-
-      <div class="field">
-        <label for="f-msg">궁금한 점 <span class="opt">선택</span></label>
-        <textarea class="comi-input" id="f-msg" maxlength="500" placeholder="예: 시타 가능한 대리점 위치, 배송 기간"></textarea>
-      </div>
-      <input type="hidden" id="f-question" name="entry.357734606" value="">
-
-      <fieldset class="field">
-        <legend>보고 오신 광고·장면 <span class="opt">선택</span></legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="source" value="홈쇼핑 영상"><span>홈쇼핑 영상</span></label>
-          <label class="chip"><input type="radio" name="source" value="유튜브 쇼츠·검색"><span>유튜브 쇼츠·검색</span></label>
-          <label class="chip"><input type="radio" name="source" value="가격·할부 안내"><span>가격·할부 안내</span></label>
-          <label class="chip"><input type="radio" name="source" value="기타·잘 모름"><span>기타·잘 모름</span></label>
-        </div>
-      </fieldset>
-      <input type="hidden" id="f-entry-path" name="entry.271694058" value="">
 
       <label class="agree" for="f-agree">
         <input type="checkbox" id="f-agree" required>
         <span class="box" aria-hidden="true"></span>
         <span class="agree-text">
           <strong>개인정보 수집·이용에 동의합니다 (필수)</strong>
-          <span>수집 항목: 성함, 휴대전화 번호, 문의 구분, 희망 연락 시간, 문의 내용, 유입 경로 · 목적: 상담 안내 및 연락 · 보유 기간: 상담 완료 후 3개월 이내 파기</span>
+          <span>수집 항목: 휴대전화 번호(선택 시 성함·연락 시간·문의 내용), 문의 구분, 유입 경로 · 목적: 상담 안내 및 연락 · 보유 기간: 상담 완료 후 3개월 이내 파기</span>
         </span>
       </label>
       <p class="err" id="err-agree" hidden></p>
 
+      <details class="fold-opt" id="opt-fold">
+        <summary>+ 성함 · 희망 연락 시간 남기기 (선택 · 안 적으셔도 됩니다)</summary>
+        <div class="field">
+          <label for="f-name">성함 <span class="opt">선택</span></label>
+          <input class="comi-input" type="text" id="f-name" maxlength="30" autocomplete="name" placeholder="예: 홍길동">
+        </div>
+        <fieldset class="field">
+          <legend>희망 연락 시간 <span class="opt">선택</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="contact_time" value="오전 (09~12시)"><span>오전 (09~12시)</span></label>
+            <label class="chip"><input type="radio" name="contact_time" value="오후 (12~18시)"><span>오후 (12~18시)</span></label>
+            <label class="chip"><input type="radio" name="contact_time" value="저녁 (18~20시)"><span>저녁 (18~20시)</span></label>
+            <label class="chip"><input type="radio" name="contact_time" value="아무 때나"><span>아무 때나</span></label>
+          </div>
+        </fieldset>
+        <div class="field" style="margin-bottom:0">
+          <label for="f-msg">궁금한 점 <span class="opt">선택</span></label>
+          <textarea class="comi-input" id="f-msg" maxlength="500" placeholder="예: 시타 가능한 대리점 위치"></textarea>
+        </div>
+      </details>
+
       <p class="form-err" id="form-err" role="alert" hidden></p>
 
-      <button type="submit" class="btn primary submit-btn" id="submit-btn">상담 신청</button>
+      <button type="submit" class="btn primary submit-btn" id="submit-btn">전화 주세요</button>
 
       <div class="fallback-box" id="form-fallback" hidden>
         <p>전송이 원활하지 않으면 아래 버튼으로 통합 구글 폼에서 바로 신청하실 수 있습니다. 입력하신 내용이 그대로 채워집니다.</p>
@@ -634,17 +666,23 @@
 
     <div class="success" id="success" hidden>
       <p class="success-kicker" role="status">접수 완료</p>
-      <p class="success-title">상담 신청이 접수되었습니다.</p>
+      <p class="success-title">상담 신청이 완료되었습니다.</p>
+      <div class="call-warn-box">무쯔미혼마 상담원이 곧 연락드립니다.<br>☎ 02-2622-8004 번호로 전화가 오면 받아주세요!</div>
       <p class="success-time" id="succ-time"></p>
       <dl class="succ-summary" id="succ-summary"></dl>
-      <p class="success-note">확인 후 입력하신 번호로 빠르게 연락드립니다.</p>
-      <a class="btn call" href="tel:0226228004" data-call>☎ 02-2622-8004 전화 상담</a>
+      <a class="btn call" href="tel:0226228004" data-call>☎ 02-2622-8004 바로 전화하기</a>
       <p class="call-hint">유선 전화 · 전화 주실 때 “할인 조건”이라고 말씀해 주세요.</p>
       <div class="fallback-box">
         <p>접수 확인이 필요하시면 통합 구글 폼에서도 같은 내용으로 신청하실 수 있습니다.</p>
         <a class="btn soft" id="fallback-link" href="https://docs.google.com/forms/d/e/1FAIpQLScm8Il0EvP-yKTshXAjR9W1nCCeDaGfpKtfwHOdV3h3lSsoKQ/viewform" target="_blank" rel="noopener">통합 구글 폼에서 직접 신청하기</a>
       </div>
       <button type="button" class="btn soft" id="new-request">다른 상담 접수하기</button>
+    </div>
+
+    <div class="b2b-sep">
+      동호회 단체 구매 · 영업 파트너 · 총판 문의이신가요?
+      <br>
+      <button type="button" id="b2b-btn-club">동호회 단체 문의</button> · <button type="button" id="b2b-btn-partner">영업 파트너·총판 문의 →</button>
     </div>
   </section>
 
@@ -660,10 +698,10 @@
 <!-- Google Form formResponse 를 받는 숨김 iframe -->
 <iframe name="gform_target" id="gform_target" title="상담 접수 처리" tabindex="-1" aria-hidden="true" style="position:absolute;width:0;height:0;border:0;visibility:hidden"></iframe>
 
-<!-- 하단 고정 액션 바 -->
+<!-- 하단 고정 액션 바 (이동 버튼과 최종 제출 버튼 명칭 명확히 분리) -->
 <div class="actionbar" id="actionbar">
   <a class="btn call" href="tel:0226228004" data-call>☎ 전화 상담</a>
-  <a class="btn apply" href="#consult-form" id="apply-btn">상담 신청</a>
+  <a class="btn apply" href="#consult-form" id="apply-btn">전화상담 신청</a>
 </div>
 
 <script>
@@ -842,20 +880,11 @@
   }
   function validate() {
     var firstBad = '';
-    var name = $('#f-name').value.trim();
-    if (!name) { setFieldError('name', '성함을 입력해 주세요.'); firstBad = firstBad || 'name'; }
-    else setFieldError('name', '');
-
     var d = digits(phoneEl.value);
     if (!/^01[016789]\d{7,8}$/.test(d)) {
       setFieldError('phone', '휴대전화 번호를 정확히 입력해 주세요. (예: 010-0000-0000)');
       firstBad = firstBad || 'phone';
     } else setFieldError('phone', '');
-
-    if (!radioValue('entry.' + ENTRY.kind)) {
-      setFieldError('inquiry_type', '문의 구분을 선택해 주세요.');
-      firstBad = firstBad || 'inquiry_type';
-    } else setFieldError('inquiry_type', '');
 
     if (!$('#f-agree').checked) {
       setFieldError('agree', '개인정보 수집·이용에 동의해 주세요.');
@@ -874,6 +903,29 @@
   }
 
   /* ---------- 제출: 숨김 iframe 으로 실제 formResponse POST ---------- */
+  function syncPostDefaults() {
+    var nameInput = $('#f-name');
+    var namePost = $('#f-name-post');
+    if (namePost) namePost.value = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : '미입력(간편신청)';
+    var pathEl = $('#f-entry-path');
+    if (pathEl && !pathEl.value) pathEl.value = buildEntryPath() || '유튜브 홈쇼핑·랜딩';
+  }
+  function setInquiryMode(mode) {
+    var kh = $('#f-kind-hidden');
+    var banner = $('#mode-banner');
+    var btext = $('#mode-banner-text');
+    if (kh) kh.value = mode;
+    if (mode === '개인 고객 구매 상담') {
+      if (banner) banner.hidden = true;
+    } else {
+      if (btext) btext.textContent = mode + ' 접수 모드';
+      if (banner) banner.hidden = false;
+      var fold = $('#opt-fold');
+      if (fold) fold.open = true;
+      try { formCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+  }
+
   function onSuccess() {
     state = 'success';
     clearTimeout(slowTimer);
@@ -885,15 +937,13 @@
     var dl = $('#succ-summary');
     dl.textContent = '';
     var rows = [
-      ['성함', $('#f-name').value.trim()],
       ['휴대전화', phoneEl.value.trim()],
-      ['문의 구분', radioValue('entry.' + ENTRY.kind)]
+      ['문의 구분', ($('#f-kind-hidden') && $('#f-kind-hidden').value) || '개인 고객 구매 상담']
     ];
+    if ($('#f-name').value.trim()) rows.push(['성함', $('#f-name').value.trim()]);
     var time = radioValue('contact_time');
     if (time) rows.push(['희망 연락', time]);
     if (msgEl.value.trim()) rows.push(['궁금한 점', msgEl.value.trim()]);
-    var pathText = buildEntryPath();
-    if (pathText) rows.push(['유입 경로', pathText]);
     rows.forEach(function (row) {
       dl.appendChild(el('dt', '', row[0]));
       dl.appendChild(el('dd', '', row[1]));
@@ -904,7 +954,7 @@
     formFallback.hidden = true;
     successBox.hidden = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = '상담 신청';
+    submitBtn.textContent = '전화 주세요';
     try { formCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
 
@@ -915,7 +965,7 @@
     formFallback.hidden = false;
     showFormError('전송이 조금 지연되고 있습니다. 잠시만 더 기다려 주세요. 계속되지 않으면 아래 “통합 구글 폼에서 직접 신청하기”를 눌러 주세요.');
     submitBtn.disabled = false;
-    submitBtn.textContent = '상담 신청 다시 전송';
+    submitBtn.textContent = '전화 주세요 (다시 전송)';
   }
 
   iframe.addEventListener('load', function () {
@@ -937,6 +987,7 @@
     if (!validate()) return;
 
     syncHidden();
+    syncPostDefaults();
     refreshFallbackLinks();
     state = 'sending';
     formFallback.hidden = true;
@@ -953,7 +1004,7 @@
       state = 'idle';
       clearTimeout(slowTimer);
       submitBtn.disabled = false;
-      submitBtn.textContent = '상담 신청';
+      submitBtn.textContent = '전화 주세요';
       refreshFallbackLinks();
       formFallback.hidden = false;
       showFormError('전송하지 못했습니다. 잠시 후 다시 시도하시거나 02-2622-8004로 전화 주세요.');
@@ -969,27 +1020,28 @@
     $$('input[name="contact_time"], input[name="source"]', form).forEach(function (r) {
       r.dataset.wasChecked = '0';
     });
-    ['name', 'phone', 'inquiry_type', 'agree'].forEach(function (f) { setFieldError(f, ''); });
+    ['phone', 'agree'].forEach(function (f) { setFieldError(f, ''); });
+    setInquiryMode('개인 고객 구매 상담');
     hideFormError();
     syncHidden();
+    syncPostDefaults();
     formFallback.hidden = true;
     submitBtn.disabled = false;
-    submitBtn.textContent = '상담 신청';
+    submitBtn.textContent = '전화 주세요';
     form.hidden = false;
     successBox.hidden = true;
     try { formCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
   $('#new-request').addEventListener('click', resetForm);
 
-  /* 이름·동의 입력 시 오류 문구 지우기 */
-  $('#f-name').addEventListener('input', function () { setFieldError('name', ''); });
+  /* 동의 체크 및 고객/파트너 모드 전환 */
   $('#f-agree').addEventListener('change', function () { setFieldError('agree', ''); });
-  $$('input[name="entry.' + ENTRY.kind + '"]', form).forEach(function (r) {
-    r.addEventListener('change', function () { setFieldError('inquiry_type', ''); });
-  });
+  if ($('#b2b-btn-club')) $('#b2b-btn-club').addEventListener('click', function () { setInquiryMode('동호회 단체 구매 문의'); });
+  if ($('#b2b-btn-partner')) $('#b2b-btn-partner').addEventListener('click', function () { setInquiryMode('영업 파트너 · 총판 문의'); });
+  if ($('#mode-reset-btn')) $('#mode-reset-btn').addEventListener('click', function () { setInquiryMode('개인 고객 구매 상담'); });
 
-  /* 하단 고정 바: 상담 신청 (a href="#consult-form" 기본 앵커 + 부드러운 스크롤 보강) */
-  $('#apply-btn').addEventListener('click', function (ev) {
+  /* 하단 고정 바 및 히어로 이동 버튼: 전화상담 신청 */
+  function scrollToForm(ev) {
     try {
       if (formCard && typeof formCard.scrollIntoView === 'function') {
         ev.preventDefault();
@@ -997,7 +1049,9 @@
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }
     } catch (e) { /* 기본 앵커 이동 사용 */ }
-  });
+  }
+  $('#apply-btn').addEventListener('click', scrollToForm);
+  $$('[data-jump-form]').forEach(function (a) { a.addEventListener('click', scrollToForm); });
 
   /* 뒤로가기 캐시 복원 시 전송 중 상태 초기화 */
   window.addEventListener('pageshow', function (ev) {
@@ -1007,7 +1061,7 @@
       formFallback.hidden = true;
       hideFormError();
       submitBtn.disabled = false;
-      submitBtn.textContent = '상담 신청';
+      submitBtn.textContent = '전화 주세요';
     }
   });
 })();
